@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abu Al-Majd Bar · بار أبو المجد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Hebrew:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --board: #173a2a;
+    --board-deep: #0b2119;
+    --gold: #e9b84d;
+    --gold-deep: #b98624;
+    --red: #8e1b26;
+    --red-bright: #b8262f;
+    --green: #2f7a4f;
+    --green-deep: #1d5536;
+    --cream: #fff4dc;
+    --muted: #d9c99f;
+    --frame: #6b4a2b;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    min-height: 100vh;
+    padding: 18px 12px 40px;
+    font-family: "Noto Naskh Arabic", "Noto Sans Hebrew", Tahoma, Arial, sans-serif;
+    color: var(--cream);
+    background:
+      radial-gradient(circle at 15% 0%, #2d5a41 0%, transparent 45%),
+      radial-gradient(circle at 90% 100%, #5a1a1f 0%, transparent 40%),
+      linear-gradient(#0c1f17, #07140f);
+    overflow-x: hidden;
+  }
+
+  /* Welcome screen (English) */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at 50% 40%, #245a41 0%, #0d2a1e 55%, #06140e 100%);
+    transition: opacity 0.6s ease;
+  }
+  .splash.is-hidden { opacity: 0; pointer-events: none; }
+  .splash-kicker {
+    margin: 0;
+    font-family: "Great Vibes", "Brush Script MT", cursive;
+    font-size: clamp(38px, 11vw, 56px);
+    line-height: 1.1;
+    color: var(--gold);
+  }
+  .splash-title {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(26px, 8vw, 40px);
+    line-height: 1.2;
+    color: var(--cream);
+    text-wrap: balance;
+    text-shadow: 0 2px 14px rgba(233, 184, 77, 0.35);
+    animation: rise 0.9s ease both;
+  }
+  .splash-tap {
+    margin: 16px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Falling snow (decorative) */
+  .snow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .snow span {
+    position: absolute;
+    top: -5%;
+    color: #fff;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    from { transform: translateY(0); }
+    to { transform: translateY(110vh); }
+  }
+
+  /* Chalkboard menu */
+  .board {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 14px 16px 20px;
+    border: 9px solid var(--frame);
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 2px #3c2615, 0 20px 44px rgba(0, 0, 0, 0.55);
+    background: radial-gradient(ellipse at 50% 0%, #22503a 0%, var(--board) 55%, var(--board-deep) 100%);
+  }
+
+  .lights {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
+    margin-bottom: 6px;
+  }
+  .lights span {
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 45% 45%;
+    background: var(--bulb);
+    box-shadow: 0 0 8px var(--bulb), 0 0 16px var(--bulb);
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  .lights span:nth-child(3n)   { --bulb: #ff5a5f; }
+  .lights span:nth-child(3n+1) { --bulb: #ffd166; }
+  .lights span:nth-child(3n+2) { --bulb: #7ee787; }
+  .lights span:nth-child(even) { animation-delay: -1.2s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .head { text-align: center; }
+  .xmas {
+    margin: 0;
+    direction: ltr;
+    font-family: "Great Vibes", "Brush Script MT", cursive;
+    font-size: 52px;
+    line-height: 1.1;
+    color: var(--gold);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  .bar-name {
+    margin: 4px 0 14px;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .ribbon {
+    margin: 0 -10px 18px;
+    padding: 11px 14px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--cream);
+    background: linear-gradient(var(--red-bright), var(--red));
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .item {
+    margin-bottom: 14px;
+    padding: 14px;
+    border: 1px solid rgba(233, 184, 77, 0.4);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+  .item-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .icon {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+  }
+  .item-text { flex: 1; min-width: 0; }
+  .item-name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .item-he {
+    margin: 2px 0 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .item-size {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--gold);
+  }
+  .price {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    background: linear-gradient(var(--red-bright), var(--red));
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .buy {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff8e8;
+    cursor: pointer;
+    background: linear-gradient(var(--green), var(--green-deep));
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #0b2a19, 0 8px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s ease;
+  }
+  .buy:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #0b2a19;
+  }
+  .buy:disabled { opacity: 0.8; cursor: default; }
+  .buy:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .foot {
+    margin-top: 16px;
+    padding-top: 14px;
+    text-align: center;
+    border-top: 2px solid var(--gold-deep);
+  }
+  .foot p {
+    margin: 6px 0;
+    font-size: 18px;
+    color: var(--cream);
+  }
+  .foot p[lang="he"] { color: var(--gold); }
+
+  /* Status message */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 200;
+    width: min(92vw, 420px);
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  .toast[hidden] { display: none; }
+  .toast.ok {
+    background: var(--green-deep);
+    border: 2px solid var(--gold);
+    color: #fff8e8;
+  }
+  .toast.error {
+    background: #6e1520;
+    border: 2px solid #ff9b9b;
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="splash" class="splash" dir="ltr" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <p class="splash-kicker">Merry Christmas</p>
+  <h2 id="welcome-title" class="splash-title">Welcome to Abu Al-Majd Bar</h2>
+  <p class="splash-tap">Tap to see the menu</p>
+</div>
+
+<div class="snow" aria-hidden="true"></div>
+
+<main class="board">
+  <div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="head">
+    <p class="xmas" dir="ltr">Merry Christmas</p>
+    <p class="bar-name">بار أبو المجد</p>
+    <div class="ribbon">لائحة الأسعار | <span lang="he">מחירון</span></div>
+  </header>
+
+  <section class="menu" aria-label="Menu">
+    <article class="item" data-emoji="🍺" data-price="25">
+      <div class="item-main">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M42 26h5a7 7 0 0 1 0 14h-5" fill="none" stroke="#fff4dc" stroke-width="4"/>
+          <path d="M16 20h26v32a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z" fill="#f2b43a" stroke="#fff4dc" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M19 30v20" stroke="#fff8e8" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+          <path d="M13 22c-2-5 3-8 6-6 1-5 8-6 10-2 2-4 9-3 9 2 4-1 6 4 3 6z" fill="#fff8e8"/>
+        </svg>
+        <div class="item-text">
+          <h3 class="item-name">بيرة من البرميل</h3>
+          <p class="item-he" lang="he">בירה מחבית</p>
+          <p class="item-size">⅓ لتر · ⅓ ליטר</p>
+        </div>
+        <span class="price" dir="ltr">25 ₪</span>
+      </div>
+      <button class="buy" type="button"><span class="buy-text">اطلب الآن · הזמינו</span></button>
+    </article>
+
+    <article class="item" data-emoji="🍷" data-price="25">
+      <div class="item-main">
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M19 8h26c0 14-4 24-13 26-9-2-13-12-13-26z" fill="#9b1c2c" stroke="#fff4dc" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M23 16c1 5 3 9 6 11" fill="none" stroke="#fff8e8" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+          <path d="M32 34v20" stroke="#fff4dc" stroke-width="3"/>
+          <path d="M22 56h20" stroke="#fff4dc" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div class="item-text">
+          <h3 class="item-name">كأس نبيذ</h3>
+          <p class="item-he" lang="he">כוס יין</p>
+        </div>
+        <span class="price" dir="ltr">25 ₪</span>
+      </div>
+      <button class="buy" type="button"><span class="buy-text">اطلب الآن · הזמינו</span></button>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <p lang="ar">ميلاد مجيد وأعياد سعيدة</p>
+    <p lang="he">חג מולד שמח</p>
+  </footer>
+</main>
+
+<div id="toast" class="toast ok" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  // ---- Settings ------------------------------------------------------
+  // Every order is posted to this ntfy topic. The cashier's device subscribes
+  // to the same topic in the free ntfy app. Anyone who knows the topic name
+  // can read or post to it, so keep the name private and change it if it leaks.
+  const ORDER_TOPIC_URL = "https://ntfy.sh/abu-almajd-cashier-7kQ2xR9mW4tN";
+  // --------------------------------------------------------------------
+
+  // Welcome screen: closes on tap or after 3.2 seconds.
+  const splash = document.getElementById("splash");
+  let splashClosed = false;
+  function closeSplash() {
+    if (splashClosed) return;
+    splashClosed = true;
+    splash.classList.add("is-hidden");
+    setTimeout(() => splash.remove(), 700);
+  }
+  splash.addEventListener("click", closeSplash);
+  setTimeout(closeSplash, 3200);
+
+  // Falling snow (decorative; skipped for reduced-motion users).
+  const snow = document.querySelector(".snow");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 26; i++) {
+      const flake = document.createElement("span");
+      flake.textContent = "❄";
+      flake.style.left = (Math.random() * 100).toFixed(1) + "%";
+      flake.style.fontSize = (8 + Math.random() * 12).toFixed(0) + "px";
+      flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      flake.style.animationDuration = (9 + Math.random() * 11).toFixed(1) + "s";
+      flake.style.animationDelay = (-Math.random() * 20).toFixed(1) + "s";
+      snow.appendChild(flake);
+    }
+  }
+
+  // Status message at the bottom of the screen.
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(text, kind) {
+    toast.textContent = text;
+    toast.className = "toast " + kind;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 4000);
+  }
+
+  // Sends one order for the item whose button was pressed.
+  async function sendOrder(button) {
+    const card = button.closest(".item");
+    const name = card.querySelector(".item-name").textContent.trim();
+    const nameHe = card.querySelector(".item-he").textContent.trim();
+    const sizeEl = card.querySelector(".item-size");
+    const size = sizeEl ? sizeEl.textContent.trim() : "";
+    const { emoji, price } = card.dataset;
+    const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const message =
+      `${emoji} ${name} / ${nameHe}` + (size ? ` (${size})` : "") + ` - ${price} ₪\n🕒 ${time}`;
+
+    const label = button.querySelector(".buy-text");
+    const idleLabel = label.textContent;
+    button.disabled = true;
+    label.textContent = "جاري الإرسال · שולח…";
+
+    try {
+      const res = await fetch(ORDER_TOPIC_URL, {
+        method: "POST",
+        headers: { Title: "New order - Abu Al-Majd Bar", Priority: "high", Tags: "shopping_cart" },
+        body: message,
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      label.textContent = "✓ تم الإرسال · נשלח";
+      showToast("تم إرسال طلبك للكاشير ✓ · ההזמנה נשלחה לקופה", "ok");
+    } catch (err) {
+      console.error("Order was not sent:", err);
+      label.textContent = idleLabel;
+      showToast("تعذّر الإرسال، حاول مرة أخرى أو بلّغ الكاشير · השליחה נכשלה, נסו שוב או פנו לקופה", "error");
+    } finally {
+      setTimeout(() => {
+        label.textContent = idleLabel;
+        button.disabled = false;
+      }, 2000);
+    }
+  }
+
+  document.querySelectorAll(".buy").forEach((button) => {
+    button.addEventListener("click", () => sendOrder(button));
+  });
+})();
+</script>
+</body>
+</html>
